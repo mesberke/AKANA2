@@ -4,6 +4,7 @@
 
 #ifndef AKANA2_UYE_H
 #define AKANA2_UYE_H
+#define MAX_UYE 20
 struct Uye {
     char   ad[40];
     char   soyad[40];
@@ -18,4 +19,6 @@ struct Uye {
     int    guven_skoru;
     int    hosgeldin_kuponu;
 };
+
+extern struct Uye uyeler[MAX_UYE];
 #endif //AKANA2_UYE_H
