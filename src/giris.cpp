@@ -17,21 +17,38 @@
  *      dongu min. tutulmalı
  */
 int giris();
-int dogrula(char (*kullanici)[20],char (*sifre)[20]);
-char (*veri_tip_dogrula(char (*veri)[20]))[20];
+int dogrula(char (*kullanici),char (*sifre));
+int veri_tip_dogrula(char *veri);
 int yonlendir_kayit();
 int getir_uye_veri();
 int kontrol_veri();
 int uyarı();
-char (*kullanici_adi())[20];
-char (*sifre())[20];
+char (*kullanici_adi());
+char (*sifre());
 
-char (*kullanici_adi())[20]{}
-char (*sifre())[20]{}
+
 int giris() {
     ortala(NORMAL_GENİSLİK,"Hosgeldin , Hadi hemen giris yap alisverise baslayalim !");
-    char (*kullanici)[20] = kullanici_adi();
-    char (*kullanici_sifre)[20] = sifre();
+    char (*kullanici) = kullanici_adi();
+    char (*kullanici_sifre) = sifre();
     if (dogrula(kullanici , kullanici_sifre)) {return 1;}
     return 0;
+}
+char (*kullanici_adi()) {
+    char data[20];
+    printf("Kullanici Adi : ");
+    fgets(data,sizeof(data),stdin);
+    char *p = data;
+    if (veri_tip_dogrula((p))) return p;
+}
+char (*sifre()) {
+    char data[20];
+    printf(" Hesap Sifresi : ");
+    fgets(data,sizeof(data),stdin);
+    char *p = data;
+    if (veri_tip_dogrula(p)) return p;
+    return 0;
+}
+int veri_tip_dogrula(char *veri) {
+
 }
