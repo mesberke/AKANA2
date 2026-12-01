@@ -71,3 +71,17 @@ void veri_al(const char *mesaj , char *data){
 int veri_tip_dogrula(char *veri) {
 
 }
+int dogrula(char (*kullanici_ad),char (*kullanici_soyad),long (*musteri_no)) {
+   for (int i = 0;i < sizeof(uyeler)/sizeof(uyeler[0]) ;i++) {
+       if ((strcmp(uyeler[i].ad,kullanici_ad) == 0)
+           && (strcmp(uyeler[i].soyad,kullanici_soyad) == 0
+               && (uyeler[i].musteri_no == *musteri_no))) {
+           return 1;
+       }
+   }return 0;
+}
+void tamponu_temizle(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) ;
+}
