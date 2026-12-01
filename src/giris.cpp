@@ -5,6 +5,7 @@
 #include "stdlib.h"
 #include <stdio.h>
 #include <string.h>
+#include "bicim.h"
 #define NORMAL_GENİSLİK 50
 
 /*
@@ -15,26 +16,22 @@
  *      spagetti kod olmamalı
  *      dongu min. tutulmalı
  */
-void giris_mesaji();
-void cizgi_ayir();
-void ortala(int genislik,char *yazi);
 int giris();
-int dogrula();
+int dogrula(char (*kullanici)[20],char (*sifre)[20]);
+char (*veri_tip_dogrula(char (*veri)[20]))[20];
 int yonlendir_kayit();
 int getir_uye_veri();
 int kontrol_veri();
 int uyarı();
+char (*kullanici_adi())[20];
+char (*sifre())[20];
 
-void giris_mesaj() {
-    ortala(NORMAL_GENİSLİK,"Hosgeldiniz , Hadi biraz alişveriş yapalım ! \n ");
-    ortala(NORMAL_GENİSLİK,"Giris : ");
-
-}
-void cizgi_ayir() {
-    printf("---------------------------------------------------------------------");
-}
-void ortala(int genislik,char *yazi) {
-    int bosluk = (genislik - ((int)strlen(yazi)) / 2);
-    if (bosluk < 0) {bosluk = 0;}
-    printf("%*s%s ",bosluk,"",yazi);
+char (*kullanici_adi())[20]{}
+char (*sifre())[20]{}
+int giris() {
+    ortala(NORMAL_GENİSLİK,"Hosgeldin , Hadi hemen giris yap alisverise baslayalim !");
+    char (*kullanici)[20] = kullanici_adi();
+    char (*kullanici_sifre)[20] = sifre();
+    if (dogrula(kullanici , kullanici_sifre)) {return 1;}
+    return 0;
 }
