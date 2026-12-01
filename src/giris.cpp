@@ -34,12 +34,15 @@ int giris() {
     if (dogrula(kullanici , kullanici_sifre)) {return 1;}
     return 0;
 }
-char (*kullanici_adi()) {
-    char data[20];
-    printf("Kullanici Adi : ");
-    fgets(data,sizeof(data),stdin);
-    char *p = data;
-    if (veri_tip_dogrula((p))) return p;
+void veri_al(const char *mesaj , char *data){
+    printf(mesaj);
+    fgets(data,20,stdin);
+    if (strchr(data, '\n') == NULL) {tamponu_temizle();}
+
+    data[strcspn(data, "\n")] = '\0';
+    if (!veri_tip_dogrula(data)) {
+        strcpy(data, "0");
+    }
 }
  void musteri_no(const char *mesaj , long *data){
     printf(mesaj);
