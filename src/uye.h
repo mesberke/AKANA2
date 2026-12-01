@@ -9,7 +9,7 @@ struct Uye {
     char   ad[40];
     char   soyad[40];
     char   statu[15];
-    int    musteri_no;
+    long   musteri_no;
     int    uyelik_tipi;
     double bakiye;
     double sepet_tutari;
