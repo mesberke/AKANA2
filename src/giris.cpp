@@ -69,7 +69,9 @@ void veri_al(const char *mesaj , char *data){
     *data = no;
 }
 int veri_tip_dogrula(char *veri) {
-
+    if (strcmp(veri,"\0") == 0) return 0;
+    if (strlen(veri) < 3) return 0;
+    return 1;
 }
 int dogrula(char (*kullanici_ad),char (*kullanici_soyad),long (*musteri_no)) {
    for (int i = 0;i < sizeof(uyeler)/sizeof(uyeler[0]) ;i++) {
