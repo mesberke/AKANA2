@@ -6,6 +6,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "bicim.h"
+#include "uye.h"
+#include "uye_bilgiler.cpp"
 #define NORMAL_GENİSLİK 50
 
 /*
@@ -16,15 +18,16 @@
  *      spagetti kod olmamalı
  *      dongu min. tutulmalı
  */
+void tamponu_temizle(void);
 int giris();
-int dogrula(char (*kullanici),char (*sifre));
+int dogrula(char (*kullanici_ad),char (*kullanici_soyad),long (*musteri_no));
 int veri_tip_dogrula(char *veri);
 int yonlendir_kayit();
-int getir_uye_veri();
+struct  Uye (*getir_uye_veri());
 int kontrol_veri();
 int uyarı();
-char (*kullanici_adi());
-char (*sifre());
+void veri_al(const char *mesaj , char *data);
+void musteri_no(const char *mesaj,long *data);
 
 
 int giris() {
