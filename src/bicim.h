@@ -8,13 +8,13 @@
 #include <string.h>
 #define NORMAL_GENİSLİK 50
 
-inline void ortala(int genislik,char *yazi) {
+void ortala(int genislik,char *yazi) {
     int bosluk = ((genislik - (int)strlen(yazi)) / 2);
     if (bosluk < 0) {bosluk = 0;}
     printf("%*s%s ",bosluk,"",yazi);
 }
 
-inline void cizgi_ayir() {
+ void cizgi_ayir() {
     printf("-------------------------------------------------------------------------");
 }
 
