@@ -41,13 +41,21 @@ char (*kullanici_adi()) {
     char *p = data;
     if (veri_tip_dogrula((p))) return p;
 }
-char (*sifre()) {
-    char data[20];
-    printf(" Hesap Sifresi : ");
-    fgets(data,sizeof(data),stdin);
-    char *p = data;
-    if (veri_tip_dogrula(p)) return p;
-    return 0;
+ void musteri_no(const char *mesaj , long *data){
+    printf(mesaj);
+    char veri[20];
+
+    fgets(veri,20,stdin);
+    if (strchr(veri, '\n') == NULL) {tamponu_temizle();}
+    veri[strcspn(veri, "\n")] = '\0';
+
+    char *nullptr;
+    long no = strtol(veri,&nullptr,10);
+    if (nullptr == veri) {
+        *data = 0;
+        return;
+    }
+    *data = no;
 }
 int veri_tip_dogrula(char *veri) {
 
