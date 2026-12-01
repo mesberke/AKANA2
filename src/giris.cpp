@@ -28,10 +28,18 @@ char (*sifre());
 
 
 int giris() {
-    ortala(NORMAL_GENİSLİK,"Hosgeldin , Hadi hemen giris yap alisverise baslayalim !");
-    char (*kullanici) = kullanici_adi();
-    char (*kullanici_sifre) = sifre();
-    if (dogrula(kullanici , kullanici_sifre)) {return 1;}
+    ortala(NORMAL_GENİSLİK,"Hosgeldin , Hadi hemen giris yap alisverise baslayalim ! ");
+    char data_ad[20] = "\0", data_soyad[20] = "\0";
+    long data_no = 0;
+    veri_al("\nMusteri Adi : ",data_ad);
+    veri_al("\nMusteri  Soyad : ",data_soyad);
+    musteri_no("\nMusteri No : ",&data_no);
+
+    if (strcmp(data_ad,"0") == 0) return 0;
+    if (strcmp(data_ad,"0") == 0) return 0;
+    if (!data_no) return 0;
+
+    if (dogrula(data_ad, data_soyad, &data_no)) {return 1;}
     return 0;
 }
 void veri_al(const char *mesaj , char *data){
