@@ -6,8 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "bicim.h"
-#include "uye.h"
-#include "uye_bilgiler.cpp"
+#include "giris.h"
 #define NORMAL_GENİSLİK 50
 
 /*
@@ -18,20 +17,10 @@
  *      spagetti kod olmamalı
  *      dongu min. tutulmalı
  */
-void tamponu_temizle(void);
-int giris();
-int dogrula(char (*kullanici_ad),char (*kullanici_soyad),long (*musteri_no));
-int veri_tip_dogrula(char *veri);
-int yonlendir_kayit();
-struct  Uye (*getir_uye_veri());
-int kontrol_veri();
-int uyarı();
-void veri_al(const char *mesaj , char *data);
-void musteri_no(const char *mesaj,long *data);
 
 
 int giris() {
-    ortala(NORMAL_GENİSLİK,"Hosgeldin , Hadi hemen giris yap alisverise baslayalim ! ");
+    ortala(NORMAL_GENİSLİK," \n Hosgeldin , Hadi hemen giris yap alisverise baslayalim ! ");
     char data_ad[20] = "\0", data_soyad[20] = "\0";
     long data_no = 0;
     veri_al("\nMusteri Adi : ",data_ad);
@@ -39,14 +28,14 @@ int giris() {
     musteri_no("\nMusteri No : ",&data_no);
 
     if (strcmp(data_ad,"0") == 0) return 0;
-    if (strcmp(data_ad,"0") == 0) return 0;
+    if (strcmp(data_soyad,"0") == 0) return 0;
     if (!data_no) return 0;
 
     if (dogrula(data_ad, data_soyad, &data_no)) {return 1;}
     return 0;
 }
 void veri_al(const char *mesaj , char *data){
-    printf(mesaj);
+    printf("%s",mesaj);
     fgets(data,20,stdin);
     if (strchr(data, '\n') == NULL) {tamponu_temizle();}
 
@@ -56,7 +45,7 @@ void veri_al(const char *mesaj , char *data){
     }
 }
  void musteri_no(const char *mesaj , long *data){
-    printf(mesaj);
+    printf("%s",mesaj);
     char veri[20];
 
     fgets(veri,20,stdin);
@@ -84,9 +73,4 @@ int dogrula(char (*kullanici_ad),char (*kullanici_soyad),long (*musteri_no)) {
            return 1;
        }
    }return 0;
-}
-void tamponu_temizle(void)
-{
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF) ;
 }

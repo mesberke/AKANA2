@@ -1,12 +1,16 @@
 //
-// Created by desktoptamirin on 1.12.2026.
+// Created by desktoptamirin on 2.12.2026.
 //
+
+
+#ifndef UYE_BILGILER_H
+#define UYE_BILGILER_H
+
 #include "uye.h"
 #define MAX_UYE_SAYISI 20
 #define UYELIK_KARA_LİSTE 0
 #define UYELIK_STANDART 1
 #define UYELIK_VIP 2
-
 
 struct Uye uyeler[MAX_UYE_SAYISI] = {
     {
@@ -24,3 +28,4 @@ struct Uye uyeler[MAX_UYE_SAYISI] = {
         1
     }
 };
+#endif //UYE_BILGILER_H
