@@ -17,5 +17,11 @@ void ortala(int genislik,char *yazi) {
  void cizgi_ayir() {
     printf("-------------------------------------------------------------------------");
 }
+void tamponu_temizle(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) ;
+}
+
 
 #endif //AKANA2_BICIM_H
