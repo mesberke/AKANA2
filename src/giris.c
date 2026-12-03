@@ -37,7 +37,19 @@ int giris() {
 void veri_al(const char *mesaj , char *data){
     printf("%s",mesaj);
     fgets(data,20,stdin);
-    if (strchr(data, '\n') == NULL) {tamponu_temizle();}
+    if (strchr(data, '\n') == NULL) {
+        printf("Verinizin sadece su kismi alindi %s",data);
+
+        const char *secimler[] = {"Evet","Hayir"};
+        const char *sonuclar[] = {"Kalan veri ile devam ediliyor","Isleminiz Iptal Ediliyor"};
+        int uzunluk = sizeof(secimler)/sizeof(secimler[0]);
+
+        const char *sonuc = onay("Devam etmek istiyor musunuz ? \n",secimler,sonuclar,uzunluk);
+        if (strcmp(sonuc,sonuclar[0]) == 0) {
+            return 0;
+        }
+        tamponu_temizle();
+    }
 
     data[strcspn(data, "\n")] = '\0';
     if (!veri_tip_dogrula(data)) {
