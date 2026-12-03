@@ -7,6 +7,8 @@
 
 struct SepetUrun {
     int    urun_id;
+    char   kategori[40];
+    char   alt_kategori[40];
     char   urun_adi[40];
     double fiyat;
     int    adet;
@@ -23,8 +25,8 @@ struct Sepet {
 };
 int l_urun_ana_sayfa();
 int filtrele(const char *kategori,const char *alt_kategori,double fiyat,double stok);
-int l_alt_kategori(const char *kategori);
-int l_kategori();
+int l_alt_kategori(const char *kategori,char (*alt_kategori)[40]);
+int l_kategori(char (*kategori)[40]);
 int secim();
 
 
