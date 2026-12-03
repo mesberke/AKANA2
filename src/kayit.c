@@ -8,6 +8,12 @@
 #include "uye_bilgiler.h"
 
 
+/*
+ * kayit olaylarinin baslaticisidir
+ * tum olaylarin true dönmesi durumunda
+ * kaydin basarili oldugunu bildirir
+ * diger durumda false dondurur
+ */
 int kayit() {
     ortala(NORMAL_GENİSLİK,"Kayit");
     if (parametre_al()) {
@@ -17,7 +23,9 @@ int kayit() {
     printf("\n kaydiniz olusuturlamaddi");
     return 0;
 }
-
+/*
+ *kullanicidan kayit için gereken değerleri alır
+ */
 int parametre_al() {
     char veri_ad[20],veri_soyad[20];
 
@@ -31,6 +39,9 @@ int parametre_al() {
     if (kayit_kontrol(ptr_ad,ptr_soyad)) {return 1;}
     return 0;
 }
+/*
+ * isme veya soyada ait kullanıcı olup olmadığını kontrol eder
+ */
 int kayit_kontrol(char *ptr_ad,char *ptr_soyad) {
     int son_musteri_id = 0;
     for (int i=0;i<sizeof(uyeler)/sizeof(uyeler[0]);i++) {
@@ -44,6 +55,11 @@ int kayit_kontrol(char *ptr_ad,char *ptr_soyad) {
     if (yeni_kisi_ekle(ptr_ad,ptr_soyad,son_musteri_id)) {return 1;}
     else {return 0;}
 }
+/*
+ * kayit kontrolun true donmesi durumunda
+ * yeni kisi eklenmesine onay verilmis olur
+ * ve yeni kisi gecici bellege eklenir
+ */
 int yeni_kisi_ekle(const char *ptr_ad,const char *ptr_soyad,int son_musteri_id) {
     int yeni_uye_id = son_musteri_id + 1;
     if (yeni_uye_id == MAX_UYE_SAYISI) {
