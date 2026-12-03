@@ -89,3 +89,28 @@ int dogrula(char (*kullanici_ad),char (*kullanici_soyad),long (*musteri_no)) {
        }
    }return 0;
 }
+const char (*onay(const char *mesaj,const char **secimler,const char **sonuclar,int uzunluk)) {
+    for (int i = 0;i < uzunluk ;i++) {printf("  %s \n",secimler[i]);}
+    tamponu_temizle();
+    char veri[5];
+    fgets(veri,5,stdin);
+
+    if (strchr(veri, '\n') == NULL) {
+        printf("  Gecersiz Deger girdiniz \n");
+        onay(mesaj,secimler,sonuclar,uzunluk);
+    }
+
+    veri[strcspn(veri, "\n")] = '\0';
+    if (strcmp(veri,"\0") == 0) {
+        printf("  Bir deger girmediniz \n");
+        onay(mesaj,secimler,sonuclar,uzunluk);
+    }
+
+    for (int i = 0;i < uzunluk ;i++) {
+        if (strcmp(secimler[i],veri) == 0) {
+            printf("%s \n",sonuclar[i]);
+            return sonuclar[i];
+        }
+    }
+    return NULL;
+}
