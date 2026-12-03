@@ -29,6 +29,6 @@ int secim();
 
 
 extern struct Sepet sepet_urunler[];
-
+extern struct SepetUrun katalog[];
 
 #endif //AKANA2_ALISVERIS_DB_H
