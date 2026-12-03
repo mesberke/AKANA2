@@ -74,6 +74,7 @@ void veri_al(const char *mesaj , char *data){
         return;
     }
     *data = no;
+    return 1;
 }
 int veri_tip_dogrula(char *veri) {
     if (strcmp(veri,"\0") == 0) return 0;
