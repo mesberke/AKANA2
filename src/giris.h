@@ -10,6 +10,7 @@ int giris();
 int dogrula(char (*kullanici_ad),char (*kullanici_soyad),long (*musteri_no));
 int veri_tip_dogrula(char *veri);
 struct  Uye (*getir_uye_veri());
-void veri_al(const char *mesaj , char *data);
-void musteri_no(const char *mesaj,long *data);
+int veri_al(const char *mesaj , char *data);
+int musteri_no(const char *mesaj,long *data);
+const char (*onay(const char *mesaj,const char **secimler,const char **sonuclar,int uzunluk));
 #endif //AKANA2_GIRIS_H
