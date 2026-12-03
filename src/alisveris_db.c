@@ -2,18 +2,18 @@
 // Created by desktoptamirin on 3.12.2026.
 //
 #include "urunler.h"
+#include "alisveris_db.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 
-int l_kategori() {
-    int urunler_boyut = sizeof(sepet_urunler)/sizeof(sepet_urunler[0]);
+int l_kategori(char (*kategori)[40]) {
+    int urunler_boyut = sizeof(katalog)/sizeof(katalog[0]);
     if (urunler_boyut == 0) {
         printf("Urunumuz kalmadi Baska bir zaman tekrar gorusmek uzere \n");
         return 0;
     }
-
-    char (*ptr_kategori)[40] = calloc(10,40);
     int kategori_boyut = 0 , durum = 0;
     for (int i = 0; i < urunler_boyut; i++) {
         int mevcut = 0;
@@ -25,14 +25,14 @@ int l_kategori() {
             break;
         }
         for (int j = 0; j < kategori_boyut; j++) {
-            if (strcmp(katalog[i].kategori,ptr_kategori[j]) == 0) {mevcut = 1; break;}
+            if (strcmp(katalog[i].kategori,kategori[j]) == 0) {mevcut = 1; break;}
         }
         if (mevcut == 1) {continue;}
 
-        strcpy(ptr_kategori[kategori_boyut], katalog[i].kategori);
+        strcpy(kategori[kategori_boyut], katalog[i].kategori);
         kategori_boyut++;
     }
     for (int j = 0; j < kategori_boyut; j++) {
-        printf("%s \n",ptr_kategori[j]);
+        printf("%s \n",kategori[j]);
     }
 }
