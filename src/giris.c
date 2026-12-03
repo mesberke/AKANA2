@@ -19,6 +19,15 @@
  */
 
 
+
+
+/*
+ *Giris fonk ekrana giriş mesajını yazdırır ardından veri_al fonk yardımı ile
+ *kullanıcıdan veriyi alır ve doğrular
+ *bunları yaparken ptr kullanır bu yüzden return değeri durumun başarılı olup olmamasıdır
+ * eğer veriler geçerli ve kabul edilebilir ise doğrula kısmına yollanır
+ * eğer geçeli ise true değil ise false yollanır
+ */
 int giris() {
     ortala(NORMAL_GENİSLİK," \n Hosgeldin , Hadi hemen giris yap alisverise baslayalim ! ");
     char data_ad[20] = "\0", data_soyad[20] = "\0";
@@ -32,7 +41,15 @@ int giris() {
     if (dogrula(data_ad, data_soyad, &data_no)) {return 1;}
     return 0;
 }
-void veri_al(const char *mesaj , char *data){
+
+/*
+ *Veri al fonk kullanicidan veri alır
+ *gonderilen pointera ise değeri atar
+ *aynıı zamanda tamponu temizleyerek kendinden sonraki gelicek veriler
+ *için yol açar
+ *
+ */
+int veri_al(const char *mesaj , char *data){
     printf("%s",mesaj);
     fgets(data,20,stdin);
     if (strchr(data, '\n') == NULL) {
@@ -51,10 +68,11 @@ void veri_al(const char *mesaj , char *data){
 
     data[strcspn(data, "\n")] = '\0';
     if (!veri_tip_dogrula(data)) {
-        strcpy(data, "0");
+        return 0;
     }
+    return 1;
 }
- void musteri_no(const char *mesaj , long *data){
+ int musteri_no(const char *mesaj , long *data){
     printf("%s",mesaj);
     char veri[20];
 
