@@ -70,8 +70,7 @@ void veri_al(const char *mesaj , char *data){
     char *nullptr;
     long no = strtol(veri,&nullptr,10);
     if (nullptr == veri) {
-        *data = 0;
-        return;
+        return 0;
     }
     *data = no;
     return 1;
