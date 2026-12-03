@@ -63,6 +63,9 @@ void veri_al(const char *mesaj , char *data){
     fgets(veri,20,stdin);
     if (strchr(veri, '\n') == NULL) {tamponu_temizle();}
     veri[strcspn(veri, "\n")] = '\0';
+    if (strcmp(veri,"\0") == 0) {
+        return 0;
+    }
 
     char *nullptr;
     long no = strtol(veri,&nullptr,10);
