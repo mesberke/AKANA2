@@ -14,14 +14,14 @@ int l_kategori(char (*kategori)[40]) {
         printf("Urunumuz kalmadi Baska bir zaman tekrar gorusmek uzere \n");
         return 0;
     }
-    int kategori_boyut = 0 , durum = 0;
+    int kategori_boyut = 0 , durum = 1;
     for (int i = 0; i < urunler_boyut; i++) {
         int mevcut = 0;
 
         if (!durum) break;
         if (kategori_boyut == 10) {
             printf("Kategori boyutu maximum sınıra ulastı \n");
-            durum = 1;
+            durum = 0;
             break;
         }
         for (int j = 0; j < kategori_boyut; j++) {
