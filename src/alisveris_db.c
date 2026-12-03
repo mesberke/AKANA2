@@ -32,9 +32,6 @@ int l_kategori(char (*kategori)[40]) {
         strcpy(kategori[kategori_boyut], katalog[i].kategori);
         kategori_boyut++;
     }
-    for (int j = 0; j < kategori_boyut; j++) {
-        printf("%s \n",kategori[j]);
-    }
 }
 int l_alt_kategori(const char *kategori ,char (*alt_kategori)[40]) {
     int urunler_boyut = sizeof(katalog)/sizeof(katalog[0]);
@@ -61,9 +58,6 @@ int l_alt_kategori(const char *kategori ,char (*alt_kategori)[40]) {
         strcpy(alt_kategori[alt_kategori_boyut], katalog[i].alt_kategori);
         alt_kategori_boyut++;
     }
-    for (int j = 0; j < alt_kategori_boyut; j++) {
-        printf("%s \n",alt_kategori[j]);
-    }
 }
 int l_urun_ana_sayfa() {
     char (*kategori)[40] = calloc(10,40);
@@ -72,3 +66,15 @@ int l_urun_ana_sayfa() {
     for (int j = 0; j < 10; j++) {
         if (strcmp(kategori[j],"\0") == 0) {continue;}
         printf("------%-24s------:",kategori[j]);
+
+        for (int i = 0; i < sizeof(katalog) / sizeof(katalog[0]); i++) {
+            if (urun_sayisi == 3) continue;
+            if (strcmp(katalog[i].kategori,kategori[j]) == 0) {
+                printf("| %-24s : %8.2f TL ", katalog[i].urun_adi, katalog[i].fiyat);
+                urun_sayisi++;
+            }
+        }
+        urun_sayisi = 0;
+        printf("\n");
+    }
+}
