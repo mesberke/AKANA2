@@ -13,6 +13,5 @@ int main(void) {
          giris_kayit();
         }
     }
-
     return 0;
 }
