@@ -65,3 +65,10 @@ int l_alt_kategori(const char *kategori ,char (*alt_kategori)[40]) {
         printf("%s \n",alt_kategori[j]);
     }
 }
+int l_urun_ana_sayfa() {
+    char (*kategori)[40] = calloc(10,40);
+    l_kategori(kategori);
+    int urun_sayisi = 0;
+    for (int j = 0; j < 10; j++) {
+        if (strcmp(kategori[j],"\0") == 0) {continue;}
+        printf("------%-24s------:",kategori[j]);
