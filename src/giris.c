@@ -23,14 +23,12 @@ int giris() {
     ortala(NORMAL_GENİSLİK," \n Hosgeldin , Hadi hemen giris yap alisverise baslayalim ! ");
     char data_ad[20] = "\0", data_soyad[20] = "\0";
     long data_no = 0;
-    veri_al("\nMusteri Adi : ",data_ad);
-    veri_al("\nMusteri  Soyad : ",data_soyad);
-    musteri_no("\nMusteri No : ",&data_no);
-
-    if (strcmp(data_ad,"0") == 0) return 0;
-    if (strcmp(data_soyad,"0") == 0) return 0;
-    if (!data_no) return 0;
-
+    if (!(veri_al("\nMusteri Adi : ",data_ad)
+        && veri_al("\nMusteri  Soyad : ",data_soyad)
+            && musteri_no("\nMusteri No : ",&data_no))){
+        printf("Gecersiz giris denemesi");
+        giris();
+    }
     if (dogrula(data_ad, data_soyad, &data_no)) {return 1;}
     return 0;
 }
