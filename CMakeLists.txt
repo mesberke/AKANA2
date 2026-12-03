@@ -13,4 +13,10 @@ add_executable(AKANA2
         src/bicim.h
         src/uye_bilgiler.h
         src/giris_kayit_kopru.c
-        src/giris_kayit_kopru.h)
+        src/giris_kayit_kopru.h
+        src/alisveris_menu.c
+        src/alisveris_menu.h
+        src/alisveris_db.h
+        src/alisveris_db.c
+        src/sepet.h
+)
