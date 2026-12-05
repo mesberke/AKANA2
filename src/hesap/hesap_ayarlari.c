@@ -14,8 +14,7 @@
 
 void hesap_cikis() {
     char secim[5];
-    char *nullptr;
-    printf("\n*** hesap_cikis ***\n");
+    ortala(NORMAL_GENİSLİK,"\n*** hesap_cikis ***\n");
     printf("Bu islemi yapmak istediginizden emin misiniz ?(y/N) \n ");
     fgets(secim,5,stdin);
     tamponu_temizle(secim);
