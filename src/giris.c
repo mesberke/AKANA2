@@ -63,7 +63,7 @@ int veri_al(const char *mesaj , char *data){
         if (strcmp(sonuc,sonuclar[0]) == 0) {
             return 0;
         }
-        tamponu_temizle();
+        tamponu_temizle(data);
     }
 
     data[strcspn(data, "\n")] = '\0';
@@ -77,7 +77,7 @@ int veri_al(const char *mesaj , char *data){
     char veri[20];
 
     fgets(veri,20,stdin);
-    if (strchr(veri, '\n') == NULL) {tamponu_temizle();}
+    if (strchr(veri, '\n') == NULL) {tamponu_temizle(veri);}
     veri[strcspn(veri, "\n")] = '\0';
     if (strcmp(veri,"\0") == 0) {
         return 0;
@@ -107,9 +107,9 @@ int dogrula(char (*kullanici_ad),char (*kullanici_soyad),long (*musteri_no)) {
 }
 const char (*onay(const char *mesaj,const char **secimler,const char **sonuclar,int uzunluk)) {
     for (int i = 0;i < uzunluk ;i++) {printf("  %s \n",secimler[i]);}
-    tamponu_temizle();
     char veri[5];
     fgets(veri,5,stdin);
+    tamponu_temizle(veri);
 
     if (strchr(veri, '\n') == NULL) {
         printf("  Gecersiz Deger girdiniz \n");
