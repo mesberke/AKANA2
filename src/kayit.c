@@ -66,7 +66,7 @@ int yeni_kisi_ekle(const char *ptr_ad,const char *ptr_soyad,int son_musteri_id) 
         printf("\n Sistemde max sayida kullanici var yeni kayit yapilamiyor");
         return 0;
     }
-    struct Uye *yeni = &uyeler[yeni_uye_id - 1];
+    Uye *yeni = &uyeler[yeni_uye_id - 1];
     strcpy(uyeler[yeni_uye_id - 1].ad,ptr_ad);
     strcpy(uyeler[yeni_uye_id - 1].soyad,ptr_soyad);
 
