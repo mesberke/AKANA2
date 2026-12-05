@@ -6,6 +6,7 @@
 #define AKANA2_BICIM_H
 #include <stdio.h>
 #include <string.h>
+#include "uye.h"
 #define NORMAL_GENİSLİK 50
 
 static inline  void ortala(int genislik,char *yazi) {
