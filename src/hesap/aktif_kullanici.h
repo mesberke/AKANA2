@@ -7,5 +7,5 @@
 #define UYELIK_STANDART 1
 #define UYELIK_VIP 2
 
-Uye *aktif = NULL;
+extern Uye *aktif;
 #endif //AKANA2_AKTIF_KULLANICI_H
