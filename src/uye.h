@@ -21,6 +21,5 @@ typedef struct {
         int    hosgeldin_kuponu;
 }Uye;
 
-extern Uye *aktif;
 extern Uye uyeler[MAX_UYE];
 #endif //AKANA2_UYE_H
