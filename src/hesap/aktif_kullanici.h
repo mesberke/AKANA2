@@ -5,23 +5,7 @@
 #define AKANA2_AKTIF_KULLANICI_H
 #define UYELIK_KARA_LİSTE 0
 #define UYELIK_STANDART 1
-#define UYELIK_VIP
+#define UYELIK_VIP 2
 
-
-struct Uye aktif_uye[1] = {
-        {
-                "Mesut Berke",
-                "Ozten",
-                "Standart",
-                1,
-                UYELIK_STANDART,
-                1000.0,
-                0.0,
-                5000.0,
-                50,
-                0,
-                5,
-                1
-        }
-};
+Uye *aktif = NULL;
 #endif //AKANA2_AKTIF_KULLANICI_H
