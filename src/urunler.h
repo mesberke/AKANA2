@@ -53,4 +53,5 @@ SepetUrun katalog[] =  {
     {40, "Kitap ve Kirtasiye", "Roman ve Hikaye", "Biyografi Kitabi", 95.0, 9},
 
 };
+const int katalog_sayisi = sizeof(katalog) / sizeof(katalog[0]);
 #endif //AKANA2_URUNLER_H
