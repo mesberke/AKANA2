@@ -58,3 +58,19 @@ int degistir_statu() {
         return 0;
     }
 }
+
+    if (strcmp(secim,"e")==0) {
+
+        printf("Siz nasil isterseniz hesabinizla ilgili hersey \n"
+               " (hesap bilgileri , siparis gecmisi , aktif kuponlar , kisisel tercihleriniz ) \n"
+               "bu bilgilerin hepsi silinecektir. \n \n "
+               " Baska bir gun yeni alisverislerde gorusmek uzere . \n");
+        memset(aktif,0,sizeof(Uye));
+        return 1;
+    }
+    else if (strcmp(secim,"H")==0) {return 0;}
+    else {
+        printf("Bir secim yapmadiniz ");
+        return 0;
+    }
+}
