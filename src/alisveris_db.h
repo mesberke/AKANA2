@@ -22,7 +22,7 @@ int l_kategori(char (*kategori)[40]);
 int secim();
 
 
-extern struct Sepet sepet_urunler[];
-extern struct SepetUrun katalog[];
+extern SepetUrun katalog[];
+extern const int katalog_sayisi;
 
 #endif //AKANA2_ALISVERIS_DB_H
