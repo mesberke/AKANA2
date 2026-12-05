@@ -25,7 +25,7 @@ void hesap_cikis() {
     }
 }
 void giris_sayfasina_don() {
-    memset(&aktif_uye,0,sizeof(aktif_uye));
+    aktif = NULL;
     main();
 }
 int degistir_statu() {
