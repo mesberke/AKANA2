@@ -1,0 +1,113 @@
+//
+// Created by desktoptamirin on 5.12.2026.
+//
+#include <stdio.h>
+#include <stdlib.h>
+#include "sepet.h"
+#include "../bicim.h"
+#include "sepet_fonk.h"
+#include "../alisveris_db.h"
+#define NORMAL_GENISLIK 50
+Sepet aktif_sepet;
+/*
+ *sepette urun yoksa urunu ekler
+ */
+int sepet_urun_ekle(SepetUrun urun,int adet) {
+    if (!adet_kontrol(urun.urun_id,adet,0)) {return 0;}
+    aktif_sepet.urunler[aktif_sepet.urun_sayisi] = urun;
+    aktif_sepet.urunler[aktif_sepet.urun_sayisi].adet = adet;
+    aktif_sepet.urun_sayisi += 1;
+    aktif_sepet.toplam_urun_adet += adet;
+    aktif_sepet.toplam_tutar += (urun.fiyat * adet);
+    return 1;
+}
+/*
+ *sepette urun varsa sepet_uru_ekle fonk gonderir var ise
+ *aktif sepetteki indeksi ile birlikte urun_miktarı_arttıra gönderir
+ */
+int sepette_urun_var_mi(SepetUrun alinacak_urun,int urun_adet) {
+    for (int i = 0; i < aktif_sepet.urun_sayisi; i++) {
+        SepetUrun urun = aktif_sepet.urunler[i];
+        if (urun.urun_id == alinacak_urun.urun_id) {
+            printf("Sepette urun var \n" );
+            return urun_miktar_arttir(alinacak_urun,urun_adet,i);
+        }
+    }
+    return sepet_urun_ekle(alinacak_urun,urun_adet);
+}
+/*
+ *sepette olan urunun alinacak adetini arttırır
+ */
+int urun_miktar_arttir(SepetUrun alinacak_urun,int adet,int index) {
+    if (!adet_kontrol(alinacak_urun.urun_id,adet,aktif_sepet.urunler[index].adet)) {return 0;}
+    aktif_sepet.urunler[index].adet += adet;
+    aktif_sepet.toplam_urun_adet += adet;
+    aktif_sepet.toplam_tutar += (alinacak_urun.fiyat * adet);
+    return 1;
+
+}
+/*
+ * sepeti yazdırır
+ */
+void sepeti_yazdir(const Sepet *s) {
+    if (s->urun_sayisi == 0) {
+        printf("Sepet bos.\n");
+        return;
+    }
+
+    printf("\n================ SEPET ================\n");
+    for (int i = 0; i < s->urun_sayisi; i++) {
+        const SepetUrun *u = &s->urunler[i];
+        printf("%d) [ID:%d] %s (%s / %s)\n",
+               i + 1, u->urun_id, u->urun_adi, u->kategori, u->alt_kategori);
+        printf("   %d adet x %.2f TL = %.2f TL\n",
+               u->adet, u->fiyat, u->adet * u->fiyat);
+    }
+    printf("---------------------------------------\n");
+    printf("Toplam urun adedi : %d\n", s->toplam_urun_adet);
+    printf("Ara toplam        : %.2f TL\n", s->toplam_tutar);
+    printf("Indirim           : %.2f TL\n", s->indirim_tutari);
+    printf("Indirimli tutar   : %.2f TL\n", s->indirimli_tutar);
+    printf("Kargo ucreti      : %.2f TL\n", s->kargo_ucreti);
+    printf("=======================================\n");
+}
+/*
+ *alinacak urun için stok kontrolü yapar
+ */
+int adet_kontrol(int urun_id,int alinacak_adet,int sepette_olan_adet) {
+    SepetUrun urun = katalog[urun_id - 1];
+    if (urun.adet <  alinacak_adet + sepette_olan_adet) {
+        return 0;
+    }
+    return 1;
+
+
+}
+/*
+ *sepetin onaylanması durmumunda envanterden alınan ürünleri çıkartır
+ */
+int sepeti_onayla() {
+    char secim[5];
+    sepeti_yazdir(&aktif_sepet);
+    ortala(NORMAL_GENİSLİK,"Sepetinizi onaylıyor musunuz (e/N)? ");
+    fgets(secim,5,stdin);
+    tamponu_temizle(secim);
+    secim[strcspn(secim, "\n")] = '\0';
+
+    if (strcmp(secim,"e")==0) {
+        urun_alindi();
+        return 1;
+    }
+    else if (strcmp(secim,"N")==0) {return 0;}
+    else {
+        printf("Bir secim yapmadiniz ");
+        return 0;
+    }
+}
+int urun_alindi() {
+    for (int i = 0; i < aktif_sepet.urun_sayisi; i++) {
+        SepetUrun urun = aktif_sepet.urunler[i];
+        adet_kontrol(urun.urun_id,urun.adet,0);
+        katalog[urun.urun_id - 1].adet -= urun.adet;
+    }
+}
