@@ -7,6 +7,10 @@
 #include "../bicim.h"
 #include "aktif_kullanici.h"
 #include "../main.h"
+#define NORMAL_GENİSLİK 50
+#define UYELIK_KARA_LİSTE 0
+#define UYELIK_STANDART 1
+#define UYELIK_VIP 2
 
 void hesap_cikis() {
     char secim[5];
