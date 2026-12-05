@@ -58,6 +58,16 @@ int degistir_statu() {
         return 0;
     }
 }
+int hesap_sil() {
+    char secim[5];
+    ortala(NORMAL_GENİSLİK,"\n ******Hesap-sil ******\n");
+    ortala(NORMAL_GENİSLİK,"\n BUNU GERCEKTEN YAPMAK ISTIYOR MUSUN ????????????\n");
+    printf("Evet, bu tercihim konusunda eminim bir hata yok !(e) \n"
+           " Hayır , bir hata olmali ben neden buradayim ? (H) \n Secimin Nedir ? : \n");
+
+    fgets(secim,5,stdin);
+    tamponu_temizle(secim);
+    secim[strcspn(secim, "\n")] = '\0';
 
     if (strcmp(secim,"e")==0) {
 
