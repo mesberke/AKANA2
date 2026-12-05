@@ -27,6 +27,20 @@ static inline  void tamponu_temizle(char *data)
        while ((c = getchar()) != '\n' && c != EOF) ;
     }
 }
+static inline void uye_yazdir(const Uye *u) {
+    printf("Ad: %s\n", u->ad);
+    printf("Soyad: %s\n", u->soyad);
+    printf("Statu: %s\n", u->statu);
+    printf("Musteri no: %ld\n", u->musteri_no);
+    printf("Uyelik tipi: %d\n", u->uyelik_tipi);
+    printf("Bakiye: %.2f\n", u->bakiye);
+    printf("Sepet tutari: %.2f\n", u->sepet_tutari);
+    printf("Sepet limiti: %.2f\n", u->sepet_limiti);
+    printf("Sadakat puani: %d\n", u->sadakat_puani);
+    printf("Aktif siparis: %d\n", u->aktif_siparis);
+    printf("Guven skoru: %d\n", u->guven_skoru);
+    printf("Hosgeldin kuponu: %d\n", u->hosgeldin_kuponu);
+}
 
 
 #endif //AKANA2_BICIM_H
