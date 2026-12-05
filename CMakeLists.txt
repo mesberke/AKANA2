@@ -19,4 +19,9 @@ add_executable(AKANA2
         src/alisveris_db.h
         src/alisveris_db.c
         src/sepet.h
+        src/urunler.h
+        src/hesap/hesap_ayarlari.c
+        src/hesap/hesap_ayarlari.h
+        src/hesap/aktif_kullanici.h
+        src/main.h
 )
