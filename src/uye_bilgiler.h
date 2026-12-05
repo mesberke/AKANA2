@@ -12,7 +12,7 @@
 #define UYELIK_STANDART 1
 #define UYELIK_VIP 2
 
-struct Uye uyeler[MAX_UYE_SAYISI] = {
+Uye uyeler[MAX_UYE_SAYISI] = {
     {
         "Mesut Berke",
         "Ozten",
