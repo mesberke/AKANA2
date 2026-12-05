@@ -5,14 +5,14 @@
 #ifndef AKANA2_ALISVERIS_DB_H
 #define AKANA2_ALISVERIS_DB_H
 
-struct SepetUrun {
-    int    urun_id;
-    char   kategori[40];
-    char   alt_kategori[40];
-    char   urun_adi[40];
-    double fiyat;
-    int    adet;
-};
+typedef struct {
+        int    urun_id;
+        char   kategori[40];
+        char   alt_kategori[40];
+        char   urun_adi[40];
+        double fiyat;
+        int    adet;
+}SepetUrun;
 
 struct Sepet {
     struct SepetUrun urunler[100];
