@@ -5,7 +5,7 @@
 #ifndef AKANA2_URUNLER_H
 #define AKANA2_URUNLER_H
 #include "alisveris_db.h"
-struct SepetUrun katalog[] =  {
+SepetUrun katalog[] =  {
 
     {1, "Elektronik", "Kulaklik", "Mekanik Kulaklik Kilifi", 95.0, 3},
     {2, "Elektronik", "Telefon Aksesuari", "Kablosuz Sarj Kablosu", 130.0, 7},
