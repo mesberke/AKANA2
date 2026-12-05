@@ -17,10 +17,15 @@ static inline  void ortala(int genislik,char *yazi) {
 static inline  void cizgi_ayir() {
     printf("-------------------------------------------------------------------------");
 }
-static inline  void tamponu_temizle(void)
-{
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF) ;
+static inline  void tamponu_temizle(char *data)
+{   char *new = strchr(data, '\n');
+    if (new) {
+        new = "\0";
+    }
+    else {
+       int c;
+       while ((c = getchar()) != '\n' && c != EOF) ;
+    }
 }
 
 
