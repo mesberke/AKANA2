@@ -171,4 +171,25 @@ void sepeti_temizle() {
     memset(&aktif_sepet,0,sizeof(aktif_sepet));
 }
 
+int sepet_limit_kontrol(const double *fark) {
+    if (aktif_sepet.toplam_tutar + *fark > aktif->sepet_limiti) {
+        printf(" Sepet limitinizi asiyorsunuz urun sepete eklenemedi \n");
+        printf(" Mevcut Tutar    Yeni Tutar\n");
+        printf("    %.2lf --------> %.2lf\n",aktif_sepet.toplam_tutar,aktif_sepet.toplam_tutar + *fark);
+        return 0;
+    }
+    return 1;
+}
+
+int bakiye_kontrol() {
+    if (aktif_sepet.toplam_tutar > aktif->bakiye) {
+        printf("Yetersiz bakiye \n");
+        return 0;
+    }
+    aktif->bakiye -= aktif_sepet.toplam_tutar;
+    return 1;
+}
+
+
+
 
