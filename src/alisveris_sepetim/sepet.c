@@ -142,3 +142,33 @@ int urun_alindi() {
         katalog[urun.urun_id - 1].adet -= urun.adet;
     }
 }
+void sepet_menu() {
+    int secim;
+    printf("Ne yapmak istiyorsunuz :\n 1: sepetim\n 2: Alisveris Yap \n 3: sepeti onayla"
+           "\n 4: ana menuye donus \n");
+    if (!sayi_al(&secim)) sepet_menu();
+    switch (secim) {
+        case 1: sepeti_yazdir(&aktif_sepet); break;
+        case 2: { SepetUrun urun; urun_sec(&urun); break; }
+        case 3: sepeti_onayla(); break;
+        case 4: break; // TODO
+        default: printf("gecersiz secim \n");
+    }
+    sepet_menu();
+}
+int sayi_al(int *sayi) {
+    char secim[5];
+    char *end;
+    fgets(secim,5,stdin);
+    tamponu_temizle(secim);
+    long l_secim = strtol(secim,&end,10);
+
+    if (strcmp(secim,end)==0) {printf("gecersiz secim \n"); return 0;}
+    *sayi = (int)l_secim;
+    return 1;
+}
+void sepeti_temizle() {
+    memset(&aktif_sepet,0,sizeof(aktif_sepet));
+}
+
+
