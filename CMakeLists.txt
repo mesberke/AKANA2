@@ -14,14 +14,14 @@ add_executable(AKANA2
         src/uye_bilgiler.h
         src/giris_kayit_kopru.c
         src/giris_kayit_kopru.h
-        src/alisveris_menu.c
-        src/alisveris_menu.h
         src/alisveris_db.h
         src/alisveris_db.c
-        src/sepet.h
         src/urunler.h
         src/hesap/hesap_ayarlari.c
         src/hesap/hesap_ayarlari.h
         src/hesap/aktif_kullanici.h
         src/main.h
+        src/alisveris_sepetim/sepet.c
+        src/alisveris_sepetim/sepet.h
+        src/alisveris_sepetim/sepet_fonk.h
 )

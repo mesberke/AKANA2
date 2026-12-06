@@ -2,6 +2,7 @@
 // Created by desktoptamirin on 5.12.2026.
 //
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 #include "sepet.h"
 #include "../bicim.h"
@@ -41,10 +42,10 @@ int sepet_urun_ekle(SepetUrun urun,int adet,int mevcut,int index){
  *sepette urun varsa sepet_uru_ekle fonk gonderir var ise
  *aktif sepetteki indeksi ile birlikte urun_miktarı_arttıra gönderir
  */
-int sepette_urun_var_mi(SepetUrun alinacak_urun,int urun_adet) {
+int sepette_urun_var_mi(SepetUrun *alinacak_urun,int *m_adet,int *index) {
     for (int i = 0; i < aktif_sepet.urun_sayisi; i++) {
         SepetUrun urun = aktif_sepet.urunler[i];
-        if (urun.urun_id == alinacak_urun.urun_id) {
+        if (urun.urun_id == alinacak_urun->urun_id) {
             printf("Sepette urun var \n" );
             *m_adet = urun.adet;
             *index = i;
@@ -96,7 +97,7 @@ int urun_sec(SepetUrun *alinacak_urun)
 /*
  *sepette olan urunun alinacak adetini arttırır
  */
-void katalogu_yazdir(const SepetUrun *liste) {
+void katalogu_yazdir() {
     if (katalog_sayisi == 0) {
         printf("Katalog bos.\n");
         return;
@@ -104,7 +105,7 @@ void katalogu_yazdir(const SepetUrun *liste) {
 
     printf("\n=============== URUNLER ===============\n");
     for (int i = 0; i < katalog_sayisi; i++) {
-        const  SepetUrun *u = &liste[i];
+        const  SepetUrun *u = &katalog[i];
         printf("[%d] %-20s %8.2f TL  (%s / %s) %d\n",
                u->urun_id, u->urun_adi, u->fiyat,
                u->kategori, u->alt_kategori,u->adet);
@@ -153,8 +154,6 @@ int adet_kontrol(int urun_id,int alinacak_adet,int sepette_olan_adet) {
     SepetUrun urun = katalog[index];
     if (urun.adet <  alinacak_adet + sepette_olan_adet) {return 0;}
     return 1;
-
-
 }
 /*
  *sepetin onaylanması durmumunda envanterden alınan ürünleri çıkartır
@@ -168,7 +167,9 @@ int sepeti_onayla() {
     secim[strcspn(secim, "\n")] = '\0';
 
     if (strcmp(secim,"e")==0) {
+        if (!bakiye_kontrol()) return 0;
         urun_alindi();
+        sepeti_temizle();
         return 1;
     }
     else if (strcmp(secim,"N")==0) {return 0;}
@@ -177,8 +178,9 @@ int sepeti_onayla() {
         return 0;
     }
 }
-int urun_alindi() {
+void urun_alindi() {
     for (int i = 0; i < aktif_sepet.urun_sayisi; i++) {
+        int index = 0;
         SepetUrun urun = aktif_sepet.urunler[i];
         if (!urun_bul(&index,urun.urun_id)) {
             printf("Urun bulunamadı urun : %s \n",urun.urun_adi);
