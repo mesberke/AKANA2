@@ -7,7 +7,10 @@
 #include "../bicim.h"
 #include "sepet_fonk.h"
 #include "../alisveris_db.h"
-#define NORMAL_GENISLIK 50
+#include "../hesap/aktif_kullanici.h"
+#define NORMAL_GENİSLİK 50
+#define  MAX_URUN 100
+
 Sepet aktif_sepet;
 /*
  *sepette urun yoksa urunu ekler
