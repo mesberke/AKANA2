@@ -190,6 +190,14 @@ int bakiye_kontrol() {
     return 1;
 }
 
-
+int urun_bul(int *index,int urun_id) {
+    for (int i =  0; i < katalog_sayisi;i++) {
+        if (katalog[i].urun_id == urun_id) {
+            *index = i;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 
