@@ -87,3 +87,36 @@ int hesap_sil() {
         return 0;
     }
 }
+void hesap_menu() {
+    char secim[5];
+    char *nullptr;
+    printf("Ne yapmak istiyorsunuz : 1:Hesap Cikis \n"
+           "2:statu degistir \n"
+           "3 Hesap Sil \n"
+           "4: ust menuye don \n"
+           "Seciminiz : ");
+    fgets(secim,5,stdin);
+    tamponu_temizle(secim);
+    long l_secim = strtol(secim,&nullptr,10);
+    if (strcmp(secim,nullptr)==0) {
+        printf("gecersiz secim");
+        hesap_menu();
+    }
+    switch (l_secim) {
+        case 1:
+            hesap_cikis();
+            break;
+        case 2:
+            degistir_statu();
+            break;
+        case 3:
+            hesap_sil();
+            break;
+        case 4:
+            break;
+        default:
+            printf("gecersiz secim");
+            hesap_menu();
+            break;
+    }
+}
