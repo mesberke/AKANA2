@@ -48,8 +48,48 @@ int sepette_urun_var_mi(SepetUrun alinacak_urun,int urun_adet) {
             printf("Sepette urun var \n" );
             return urun_miktar_arttir(alinacak_urun,urun_adet,i);
         }
+    }return 0;
+}
+
+int urun_sec(SepetUrun *alinacak_urun)
+{
+    int secim = 0 ,index = 0 ,u_adet = 0,m_adet = 0;
+    katalogu_yazdir();
+    int var_mi = 0;
+
+    while (1) {
+        int mevcut = 0;
+        printf(" Almak istediginiz urunun id sini girin cikis icin : (-1) \n tekrar urunleri gormek icin : (0)\n"
+               " Aktif Sepet tutari : %.2lf \n",aktif_sepet.toplam_tutar);
+        if (!sayi_al(&secim)) {break;}
+        if (secim == -1) {break;}
+        if (secim == 0) {katalogu_yazdir(); continue;}
+
+        for (int i = 0; i < katalog_sayisi; i++) {
+            SepetUrun *u = &katalog[i];
+            if (secim == u->urun_id) {
+                mevcut = 1;
+                printf("Kac Adet  : \n");
+                if (!sayi_al(&u_adet)){break;}
+                if (u_adet < 0){break;}
+                var_mi = sepette_urun_var_mi(u,&m_adet,&index);
+
+                if (!adet_kontrol(u->urun_id,u_adet,m_adet)) {
+                    printf("Maalesef bu kadar fazla urunu karsilayamıyoruz .");
+                    break;
+                }
+
+                double fark ;
+                fark = (u->fiyat * (double)u_adet);
+                if (!sepet_limit_kontrol(&fark)){break;}
+                *alinacak_urun = *u;
+                sepet_urun_ekle(*alinacak_urun,u_adet,var_mi,index);
+                break;
+            }
+        }
+        if (!mevcut) {printf("Boyle bir urun yok !!");continue;}
     }
-    return sepet_urun_ekle(alinacak_urun,urun_adet);
+    return 1;
 }
 /*
  *sepette olan urunun alinacak adetini arttırır
