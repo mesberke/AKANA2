@@ -46,7 +46,9 @@ int sepette_urun_var_mi(SepetUrun alinacak_urun,int urun_adet) {
         SepetUrun urun = aktif_sepet.urunler[i];
         if (urun.urun_id == alinacak_urun.urun_id) {
             printf("Sepette urun var \n" );
-            return urun_miktar_arttir(alinacak_urun,urun_adet,i);
+            *m_adet = urun.adet;
+            *index = i;
+            return 1;
         }
     }return 0;
 }
