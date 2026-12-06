@@ -106,10 +106,10 @@ void sepeti_yazdir(const Sepet *s) {
  *alinacak urun için stok kontrolü yapar
  */
 int adet_kontrol(int urun_id,int alinacak_adet,int sepette_olan_adet) {
-    SepetUrun urun = katalog[urun_id - 1];
-    if (urun.adet <  alinacak_adet + sepette_olan_adet) {
-        return 0;
-    }
+    int index;
+    if (!urun_bul(&index,urun_id)) {printf("urun bulunamadı \n"); return  0;}
+    SepetUrun urun = katalog[index];
+    if (urun.adet <  alinacak_adet + sepette_olan_adet) {return 0;}
     return 1;
 
 
