@@ -138,8 +138,11 @@ int sepeti_onayla() {
 int urun_alindi() {
     for (int i = 0; i < aktif_sepet.urun_sayisi; i++) {
         SepetUrun urun = aktif_sepet.urunler[i];
-        adet_kontrol(urun.urun_id,urun.adet,0);
-        katalog[urun.urun_id - 1].adet -= urun.adet;
+        if (!urun_bul(&index,urun.urun_id)) {
+            printf("Urun bulunamadı urun : %s \n",urun.urun_adi);
+            continue;
+        }
+        katalog[index].adet -= urun.adet;
     }
 }
 void sepet_menu() {
