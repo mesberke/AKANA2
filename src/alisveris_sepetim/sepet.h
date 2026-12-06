@@ -5,9 +5,10 @@
 #ifndef AKANA2_SEPET_H
 #define AKANA2_SEPET_H
 #include "../alisveris_db.h"
+#define  MAX_URUN 100
 
 typedef struct  {
-    SepetUrun urunler[100];
+    SepetUrun urunler[MAX_URUN];
     int    urun_sayisi;
     int    toplam_urun_adet;
     double toplam_tutar;
