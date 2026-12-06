@@ -15,8 +15,21 @@ Sepet aktif_sepet;
 /*
  *sepette urun yoksa urunu ekler
  */
-int sepet_urun_ekle(SepetUrun urun,int adet) {
-    if (!adet_kontrol(urun.urun_id,adet,0)) {return 0;}
+int sepet_urun_ekle(SepetUrun urun,int adet,int mevcut,int index){
+    if (MAX_URUN < aktif_sepet.urun_sayisi +1) {
+        printf("MAXİMUM SİNİRA ULASİLDİ \n");
+        return 0;
+    }
+    if (mevcut == 1) {
+        aktif_sepet.urunler[index].adet += adet;
+        aktif_sepet.toplam_tutar += (urun.fiyat * adet);
+        aktif_sepet.toplam_urun_adet += adet;
+        return 1;
+    }
+    if (adet == 0) {
+        printf("Urun sayisi 0 \n");
+        return 0;
+    }
     aktif_sepet.urunler[aktif_sepet.urun_sayisi] = urun;
     aktif_sepet.urunler[aktif_sepet.urun_sayisi].adet = adet;
     aktif_sepet.urun_sayisi += 1;
