@@ -38,6 +38,21 @@ int sepette_urun_var_mi(SepetUrun alinacak_urun,int urun_adet) {
 /*
  *sepette olan urunun alinacak adetini arttırır
  */
+void katalogu_yazdir(const SepetUrun *liste) {
+    if (katalog_sayisi == 0) {
+        printf("Katalog bos.\n");
+        return;
+    }
+
+    printf("\n=============== URUNLER ===============\n");
+    for (int i = 0; i < katalog_sayisi; i++) {
+        const  SepetUrun *u = &liste[i];
+        printf("[%d] %-20s %8.2f TL  (%s / %s) %d\n",
+               u->urun_id, u->urun_adi, u->fiyat,
+               u->kategori, u->alt_kategori,u->adet);
+    }
+    printf("=======================================\n");
+}
 int urun_miktar_arttir(SepetUrun alinacak_urun,int adet,int index) {
     if (!adet_kontrol(alinacak_urun.urun_id,adet,aktif_sepet.urunler[index].adet)) {return 0;}
     aktif_sepet.urunler[index].adet += adet;
