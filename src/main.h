@@ -7,5 +7,4 @@
 #include <stdio.h>
 #include "alisveris_db.h"
 int main(void);
-void katalogu_yazdir(const SepetUrun *liste) ;
 #endif //AKANA2_MAIN_H

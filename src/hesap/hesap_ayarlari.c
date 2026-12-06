@@ -7,6 +7,7 @@
 #include "../bicim.h"
 #include "aktif_kullanici.h"
 #include "../main.h"
+#include "../menu/menu_yonetim.h"
 #define NORMAL_GENİSLİK 50
 #define UYELIK_KARA_LİSTE 0
 #define UYELIK_STANDART 1
@@ -105,18 +106,20 @@ void hesap_menu() {
     switch (l_secim) {
         case 1:
             hesap_cikis();
-            break;
+            return;
         case 2:
             degistir_statu();
             break;
         case 3:
             hesap_sil();
-            break;
+            return;
         case 4:
-            break;
+            menu_yonlendirme();
+            return;
         default:
             printf("gecersiz secim");
             hesap_menu();
             break;
     }
+    hesap_menu();
 }

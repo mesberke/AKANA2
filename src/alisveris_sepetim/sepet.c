@@ -9,6 +9,7 @@
 #include "sepet_fonk.h"
 #include "../alisveris_db.h"
 #include "../hesap/aktif_kullanici.h"
+#include "../menu/menu_yonetim.h"
 #define NORMAL_GENİSLİK 50
 #define  MAX_URUN 100
 
@@ -198,7 +199,7 @@ void sepet_menu() {
         case 1: sepeti_yazdir(&aktif_sepet); break;
         case 2: { SepetUrun urun; urun_sec(&urun); break; }
         case 3: sepeti_onayla(); break;
-        case 4: break; // TODO
+        case 4: menu_yonlendirme(); break;
         default: printf("gecersiz secim \n");
     }
     sepet_menu();

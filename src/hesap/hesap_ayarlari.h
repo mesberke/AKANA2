@@ -8,5 +8,6 @@ void hesap_cikis();
 int hesap_sil();
 int degistir_statu();
 void giris_sayfasina_don();
+void hesap_menu();
 
 #endif //AKANA2_HESAP_AYARLARI_H

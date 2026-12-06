@@ -24,4 +24,6 @@ add_executable(AKANA2
         src/alisveris_sepetim/sepet.c
         src/alisveris_sepetim/sepet.h
         src/alisveris_sepetim/sepet_fonk.h
+        src/menu/menu_yonetim.h
+        src/menu/menu_yonetim.c
 )
